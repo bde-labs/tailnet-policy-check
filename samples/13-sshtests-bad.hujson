@@ -1,0 +1,13 @@
+{
+  "sshTests": [
+    {
+      "src": "alice@github",
+      "accept": ["alice"]
+    },
+    {
+      "src": "alice@github",
+      "dst": ["tag:missing"],
+      "check": ["alice"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tagOwners": {
+    "tag:web": ["alice@github"]
+  },
+  "tests": [
+    {
+      "accept": ["tag:*:22", "192.0.2.0/24:22", "192.0.2.7:22,80"]
+    },
+    {
+      "src": "group:missing",
+      "allow": ["missing-box:443"]
+    }
+  ]
+}

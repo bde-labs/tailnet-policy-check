@@ -1,0 +1,15 @@
+{
+  "tagOwners": {
+    "tag:web-1": ["alice@github"]
+  },
+  "grants": [
+    {
+      "src": ["user:*@example.com"],
+      "dst": ["tag:web-1"],
+      "ip": ["tcp:443", "icmp:*", "6:80-90", "*"],
+      "app": {
+        "example.com/read-docs": [{"scope": "public"}]
+      }
+    }
+  ]
+}

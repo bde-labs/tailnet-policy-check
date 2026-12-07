@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+
+fail=0
+
+python3 -B -m unittest discover -s tests -t . || fail=1
+
+expect() {
+  want=$1
+  shift
+  python3 -B -m tailnet_policy_check "$@" >/dev/null 2>&1
+  code=$?
+  if [ "$code" -ne "$want" ]; then
+    echo "expected exit $want for: $*, got $code"
+    fail=1
+  fi
+}
+
+expect 0 samples/01-clean.hujson
+expect 0 samples/02-clean-comments.hujson
+expect 1 samples/03-names-bad.hujson
+expect 1 --json samples/03-names-bad.hujson
+expect 1 samples/04-autogroups-bad.hujson
+expect 0 samples/05-warnings-only.hujson
+expect 1 samples/06-grants-bad.hujson
+expect 0 samples/07-grants-clean-protos.hujson
+expect 1 samples/08-acls-bad.hujson
+expect 1 samples/09-tests-bad.hujson
+expect 0 samples/10-tests-icmp-clean.hujson
+expect 1 samples/11-ssh-bad.hujson
+expect 0 samples/12-ssh-period-ok.hujson
+expect 1 samples/13-sshtests-bad.hujson
+expect 2 samples/14-invalid-syntax.hujson
+expect 2 samples/99-missing.hujson
+expect 2 --bogus samples/01-clean.hujson
+expect 2
+
+if [ -d tailnet_policy_check/__pycache__ ] || [ -d tests/__pycache__ ]; then
+  echo "unexpected __pycache__ directory created"
+  fail=1
+fi
+
+if [ "$fail" -eq 0 ]; then
+  echo "check: ok"
+else
+  echo "check: FAILED"
+fi
+exit "$fail"
