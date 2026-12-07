@@ -1,0 +1,24 @@
+{
+  "groups": {
+    "eng": ["alice@github"],
+    "group:a": ["group:b"]
+  },
+  "tagOwners": {
+    "web": ["alice@github"],
+    "tag:web_1": ["alice@github"],
+    "tag:1web": ["alice@github"]
+  },
+  "postures": {
+    "latestMac": ["node:os == 'macos'"]
+  },
+  "hosts": {
+    "me@home": "192.0.2.20"
+  },
+  "grants": [
+    {
+      "src": ["alice@github"],
+      "dst": ["tag:db"],
+      "ip": ["tcp:5432"]
+    }
+  ]
+}

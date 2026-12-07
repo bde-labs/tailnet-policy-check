@@ -1,0 +1,24 @@
+{
+  "tagOwners": {
+    "tag:web": ["alice@github"]
+  },
+  "grants": [
+    {
+      "src": ["alice@github"],
+      "dst": ["tag:web"]
+    },
+    {
+      "src": ["alice@github"],
+      "dst": ["tag:web"],
+      "ip": ["tcp:70000", "0:*"]
+    },
+    {
+      "src": ["alice@github"],
+      "dst": ["tag:web"],
+      "app": {
+        "not-a-domain": [{"role": "viewer"}],
+        "example.com/cap": ["not-an-object"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "tagOwners": {
+    "tag:web": ["alice@github"],
+    "tag:ci": ["alice@github"]
+  },
+  "ssh": [
+    {
+      "action": "accept",
+      "src": ["bob@github"],
+      "dst": ["*", "alice@github", "tag:web:22"],
+      "users": ["alice"]
+    },
+    {
+      "action": "check",
+      "src": ["tag:ci"],
+      "dst": ["tag:web"],
+      "users": ["alice"],
+      "checkPeriod": "169h"
+    },
+    {
+      "action": "check",
+      "src": ["alice@github"],
+      "dst": ["tag:web"],
+      "users": ["alice"],
+      "checkPeriod": "30s"
+    }
+  ]
+}

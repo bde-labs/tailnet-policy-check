@@ -1,0 +1,24 @@
+{
+  "grants": [
+    {
+      "src": ["autogroup:self"],
+      "dst": ["192.0.2.10"],
+      "ip": ["tcp:443"]
+    },
+    {
+      "src": ["autogroup:tagged"],
+      "dst": ["autogroup:self"],
+      "ip": ["tcp:443"]
+    },
+    {
+      "src": ["autogroup:member", "autogroup:members"],
+      "dst": ["192.0.2.11"],
+      "ip": ["tcp:80"]
+    },
+    {
+      "src": ["user:b*@example.com", "user:*@gmail.com"],
+      "dst": ["192.0.2.12"],
+      "ip": ["tcp:443"]
+    }
+  ]
+}

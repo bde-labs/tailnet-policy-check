@@ -1,0 +1,17 @@
+{
+  "groups": {
+    "group:eng": ["alice@github"]
+  },
+  "tagOwners": {
+    "tag:web": ["group:eng"]
+  },
+  "ssh": [
+    {
+      "action": "check",
+      "src": ["group:eng"],
+      "dst": ["tag:web"],
+      "users": ["alice"],
+      "checkPeriod": "168h"
+    }
+  ]
+}

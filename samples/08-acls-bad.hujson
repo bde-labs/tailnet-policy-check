@@ -1,0 +1,19 @@
+{
+  "tagOwners": {
+    "tag:web": ["alice@github"]
+  },
+  "acls": [
+    {
+      "action": "deny",
+      "users": ["alice@github"],
+      "proto": "gre",
+      "ports": ["tag:web:80"]
+    },
+    {
+      "action": "accept",
+      "src": ["alice@github"],
+      "proto": "icmp",
+      "dst": ["tag:web"]
+    }
+  ]
+}

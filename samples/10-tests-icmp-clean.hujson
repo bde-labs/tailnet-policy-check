@@ -1,0 +1,12 @@
+{
+  "tagOwners": {
+    "tag:web": ["alice@github"]
+  },
+  "tests": [
+    {
+      "src": "alice@github",
+      "proto": "icmp",
+      "accept": ["tag:web:0"]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  // Synthetic policy with HuJSON comments and trailing commas.
+  "groups": {
+    "group:eng": [
+      "alice@github",
+      "bob@github",
+    ],
+  },
+  /* Tag owners block comment
+     spanning two lines. */
+  "tagOwners": {
+    "tag:web": ["group:eng",],
+  },
+  "hosts": {
+    "web-1": "192.0.2.10",
+  },
+  "grants": [
+    {
+      "src": ["group:eng",],
+      "dst": ["tag:web",],
+      "ip": ["tcp:443",],
+    },
+  ],
+  "tests": [
+    {
+      "src": "alice@github",
+      "accept": ["192.0.2.10:443",],
+      "deny": ["198.51.100.8:22",],
+    },
+  ],
+  "ssh": [
+    {
+      "action": "accept",
+      "src": ["autogroup:member",],
+      "dst": ["autogroup:self",],
+      "users": ["autogroup:nonroot",],
+    },
+  ],
+}

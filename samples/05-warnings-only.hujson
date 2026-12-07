@@ -1,0 +1,28 @@
+{
+  "tagOwners": {
+    "tag:web": []
+  },
+  "grants": [
+    {
+      "src": ["autogroup:members"],
+      "dst": ["tag:web"],
+      "ip": ["ftp:21"]
+    }
+  ],
+  "tests": [
+    {
+      "src": "alice@github",
+      "proto": "icmp",
+      "accept": ["tag:web:8"]
+    }
+  ],
+  "ssh": [
+    {
+      "action": "check",
+      "src": ["alice@github"],
+      "dst": ["tag:web"],
+      "users": ["autogroup:nonroot"],
+      "checkPeriod": "always"
+    }
+  ]
+}
